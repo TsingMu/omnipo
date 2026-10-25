@@ -8,6 +8,7 @@ public final class StatusBarManager: NSObject {
 
     private var networkSpeedView: MenuBarNetworkSpeedView?
     private var samplingController: MenuBarNetworkSamplingController?
+    private var accessibilityRateText: String?
 
     public init(container: DependencyContainer) {
         self.container = container
@@ -36,7 +37,9 @@ public final class StatusBarManager: NSObject {
             // 状态项是唯一可操作焦点:辅助功能信息设置在按钮本体,
             // 数值每秒更新但不发送主动播报
             button.setAccessibilityLabel("Omnipo 网络速率")
-            button.setAccessibilityValue(MenuBarNetworkRateFormatter.accessibilityText(from: .warmingUp))
+            let warmingUpText = MenuBarNetworkRateFormatter.accessibilityText(from: .warmingUp)
+            button.setAccessibilityValue(warmingUpText)
+            accessibilityRateText = warmingUpText
             let view = MenuBarNetworkSpeedView(icon: statusBarIcon())
             view.frame = button.bounds
             view.autoresizingMask = [.width, .height]
@@ -85,21 +88,24 @@ public final class StatusBarManager: NSObject {
             onAvailability: { [weak self] availability in
                 guard let self else { return }
                 self.networkSpeedView?.update(with: availability)
-                self.statusItem?.button?.setAccessibilityValue(
-                    MenuBarNetworkRateFormatter.accessibilityText(from: availability)
-                )
+                self.updateAccessibilityRateText(for: availability)
             },
             onApplyHidden: { [weak self] in
                 guard let self else { return }
                 self.networkSpeedView?.update(with: .warmingUp)
-                self.statusItem?.button?.setAccessibilityValue(
-                    MenuBarNetworkRateFormatter.accessibilityText(from: .warmingUp)
-                )
+                self.updateAccessibilityRateText(for: .warmingUp)
                 self.statusItem?.isVisible = false
             }
         )
         samplingController = controller
         return controller
+    }
+
+    private func updateAccessibilityRateText(for availability: MenuBarNetworkRateAvailability) {
+        let text = MenuBarNetworkRateFormatter.accessibilityText(from: availability)
+        guard text != accessibilityRateText else { return }
+        statusItem?.button?.setAccessibilityValue(text)
+        accessibilityRateText = text
     }
 
     private func observeVisibilitySetting() {

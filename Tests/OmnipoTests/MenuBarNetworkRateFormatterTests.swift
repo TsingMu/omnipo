@@ -120,3 +120,26 @@ final class MenuBarNetworkRateFormatterTests: XCTestCase {
         XCTAssertEqual(MenuBarNetworkRateFormatter.accessibilityText(from: .unavailable), "网络速率不可用")
     }
 }
+
+@MainActor
+final class MenuBarNetworkSpeedViewTests: XCTestCase {
+    func test_sameFormattedRateDoesNotInvalidateStatusItemView() {
+        let view = MenuBarNetworkSpeedView(icon: nil)
+        XCTAssertFalse(view.update(with: .warmingUp), "预热占位未变时不应触发状态项重绘")
+
+        XCTAssertTrue(view.update(with: .available(MenuBarNetworkRateSnapshot(
+            uploadBytesPerSecond: 1_210,
+            downloadBytesPerSecond: 2_310
+        ))), "显示速率变化时必须重绘")
+
+        XCTAssertFalse(view.update(with: .available(MenuBarNetworkRateSnapshot(
+            uploadBytesPerSecond: 1_240,
+            downloadBytesPerSecond: 2_340
+        ))), "原始速率变化但格式化文本相同时不应重绘")
+
+        XCTAssertTrue(view.update(with: .available(MenuBarNetworkRateSnapshot(
+            uploadBytesPerSecond: 1_260,
+            downloadBytesPerSecond: 2_340
+        ))), "跨过显示精度边界时必须重绘")
+    }
+}

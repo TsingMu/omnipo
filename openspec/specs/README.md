@@ -1,6 +1,6 @@
-# 当前规范目录
+# 能力规格
 
-此目录保存已经实现并验收的能力规范。
+此目录沿用 Omnipo 已有规格路径，保存已实现并验收的能力。CSF 工作可以直接引用相关规范和场景。
 
 ## 已实现能力
 
@@ -12,12 +12,7 @@
 - [`clipboard`](clipboard/spec.md) — 本地剪切板历史、首次确认、文本/RTF/HTML/图片/文件路径记录、搜索/收藏/删除/写回、自动粘贴降级、快捷键悬浮面板和 clippy-style 设置。完成于 2026-07-06。
 - [`permission-audit`](permission-audit/spec.md) — 本地只读隐私授权审计、TCC 状态读取、不可读取降级、权限申请引导、类别/应用筛选、中文应用名与真实图标展示、日志隐私边界。完成于 2026-07-07。
 
-## 计划中能力
+- [`app-uninstaller`](app-uninstaller/spec.md) — 应用发现、关联文件归属、风险复核与移入废纸篓。
+- [`wechat-storage`](wechat-storage/spec.md) — 本地微信空间、文件分类和匿名会话占用的只读分析。
 
-后续 App Uninstaller、WeChat Manager 与清理执行等仍遵循相同流程:
-
-1. 在 `openspec/changes/<change-id>/` 下完成 `proposal.md`、`design.md`、`tasks.md` 和 `specs/<capability>/spec.md`。
-2. 按 `tasks.md` 顺序实施,每完成一项把 `[ ]` 改为 `[x]`,并保持工程可编译。
-3. 验收后把增量规范合并到本目录,并将 change 目录归档到 `openspec/changes/archive/`。
-
-涉及删除、隐私权限、微信数据或 TCC 数据库的 change,设计文档必须单列风险、系统限制与降级策略。
+待验收的需求及其交接见 [CSF 任务入口](../../tasks/README.md)。涉及能力变化时，在确认需求后引用相应增量 SPEC，并在验收通过后更新本目录。

@@ -4,7 +4,7 @@ Omnipo 是一款本地优先、透明可控、安全保守的原生 macOS 管家
 
 > 个人学习使用
 
-> 当前项目主要面向单台 Mac 本地使用。稳定能力以最新 Git tag 和 `openspec/specs/` 为准；`main` 可能包含仍在验收中的 OpenSpec change。
+> 当前项目主要面向单台 Mac 本地使用。稳定发布版本以 Git tag 为准，已验收能力见[规格索引](openspec/specs/README.md)。`main` 可能包含仍待验收的实现。
 
 ## 功能概览
 
@@ -118,29 +118,23 @@ App/
 └── Resources/         # Assets 与 entitlements
 
 Tests/OmnipoTests/     # XCTest 测试
-openspec/specs/        # 已验收的主规格
-openspec/changes/      # 活动 change 与历史归档
+openspec/specs/        # 沿用原路径的能力规格
+openspec/changes/      # 旧 OpenSpec 记录与验收依据
+tasks/                 # CSF 实施、验证与 Review 记录
 script/                # 构建、测试和运行入口
 ```
 
 应用以服务协议隔离 UI 与系统实现，使用 Swift Concurrency、Actor 和可取消任务管理扫描、监控及其他异步工作。
 
-## OpenSpec 开发流程
+## CSF 2.0 开发流程
 
-项目一次只推进一个 change：
+项目按本机共享规范 `~/.config/csf/WORKFLOW.md` 推进。仓库的工程约束入口是 [AGENTS.md](AGENTS.md)。
 
-1. 在 `openspec/changes/<change-name>/` 创建 `proposal.md`、`design.md`、`tasks.md` 和 delta spec。
-2. 先审阅需求、非目标、风险和降级策略，再开始实现。
-3. 按任务顺序开发，并执行与风险相称的测试。
-4. 运行严格校验：
+1. 确认目标、范围、异常行为和验收标准。现有行为可引用[能力规格](openspec/specs/README.md)。需要独立描述新增或变更行为时，先在 `specs/<feature>.md` 确认增量 SPEC。
+2. 按规模交接。简单局部修复可直接实施，中型增量通常用一组 `TASK.md` 和 `RESULT.md`，复杂模块用父 TASK 固定共享契约和集成验收，逐步细化可独立验收的子 TASK。
+3. 按 TASK 实施并验证，在 RESULT 记录实际证据、未执行项和偏差。按风险做 Review，按任务要求完成必要的本机验收，功能验收后更新能力规格。
 
-   ```bash
-   openspec validate --all --strict
-   ```
-
-5. 人工验收通过后，将 delta spec 合并到 `openspec/specs/` 并归档 change。
-
-更完整的工程约定见 [`openspec/project.md`](openspec/project.md)，已验收能力索引见 [`openspec/specs/README.md`](openspec/specs/README.md)。
+[任务入口](tasks/README.md)提供现有 TASK 和 RESULT 链接。新工作采用 CSF 交接，旧 OpenSpec 文档作为需求和历史证据保留，新任务的验证按 TASK 和项目构建脚本执行。
 
 ## 当前发布状态
 

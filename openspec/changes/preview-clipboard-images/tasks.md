@@ -1,5 +1,7 @@
 # Tasks
 
+此清单保留迁移前的记录。后续验收见 [T02 TASK](../../../tasks/T02-clipboard-image-preview/TASK.md) 和 [RESULT](../../../tasks/T02-clipboard-image-preview/RESULT.md)。
+
 ## 1. Specification
 
 - [x] 1.1 定义图片小图预览的展示范围、异步读取边界、降级行为和非目标。

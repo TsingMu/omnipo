@@ -2,7 +2,7 @@
 
 - Task ID：T01-02
 - 层级：子 TASK；所属父 TASK：`tasks/T01-runtime-cpu/TASK.md`
-- 状态：draft；修订：1
+- 候选方案规划状态：draft。修订：1。实际复测与结项见 [RESULT](RESULT.md)。
 - 规模：Medium；风险：medium（视图状态边界与排行数据，可能影响实时显示和排序）
 - Review：Codex 聚焦 SPEC 语义、关键 diff 与性能对照
 - 项目根：`/Users/mouqing/codexProjects/omnipo`

@@ -2,7 +2,7 @@
 
 - Task ID：T01-01
 - 层级：子 TASK；所属父 TASK：`tasks/T01-runtime-cpu/TASK.md`
-- 状态：ready；修订：1
+- 规划状态：ready。修订：1。完成状态见 [RESULT](RESULT.md)。
 - 规模：Medium；风险：medium（常驻 AppKit 绘制与辅助功能，保留采样并发契约）
 - Review：Codex 聚焦性能证据、关键 diff、视觉与辅助功能回归
 - 项目根：`/Users/mouqing/codexProjects/omnipo`
